@@ -38,7 +38,7 @@ class LinkedList {
 
     // Insert a node at a specific index
     insertAt(index, value) {
-        if (index < 0 || index > this.length) {
+        if (!Number.isInteger(index) || index < 0 || index > this.length) {
             throw new Error("Invalid index");
         }
 
@@ -89,7 +89,7 @@ class LinkedList {
 
     // Remove a node at a specific index
     removeAt(index) {
-        if (index < 0 || index >= this.length) {
+        if (!Number.isInteger(index) || index < 0 || index >= this.length) {
             throw new Error("Invalid index");
         }
 
@@ -130,7 +130,7 @@ class LinkedList {
 
     // Get a value at a specific index
     get(index) {
-        if (index < 0 || index >= this.length) {
+        if (!Number.isInteger(index) || index < 0 || index >= this.length) {
             return undefined;
         }
 
