@@ -52,12 +52,12 @@ Contains the main source code of the library.
 
 ### src/stack/Stack.js
 
-Implements the Stack class using an array.
+Implements the `Stack` class using a private array field (`#items`).
 It follows the Last In, First Out (LIFO) principle.
 
 ### src/queue/Queue.js
 
-Implements the Queue class using an array.
+Implements the `Queue` class using a private array field (`#items`).
 It follows the First In, First Out (FIFO) principle.
 
 ### src/linked-list/Node.js
@@ -140,25 +140,26 @@ Each class:
 
 ## 6. Public Interface
 
-The central index.js file exports all three classes.
+The central `src/index.js` file exports all three classes, and `package.json`
+exposes it via both `"main"` and `"exports"` (`"." -> "./src/index.js"`).
 
-Developers can import them using:
+Developers who install the package can import the classes by package name:
 
 ```javascript
 import {
     Stack,
     Queue,
     LinkedList
-} from "./src/index.js";
+} from "javascript-data-structures";
 ```
 
 ## 7. Important Design Decisions
 
 - Each data structure has a separate implementation file.
-- ES Modules are used for importing and exporting.
-- Stack and Queue use JavaScript arrays.
-- Linked List uses a separate Node class.
-- The central index.js provides a single entry point.
+- ES Modules (`"type": "module"`) and `package.json` `"exports"` are used for clean package resolution.
+- Stack and Queue use private `#items` arrays so internal storage cannot be mutated directly from outside.
+- Linked List uses a separate Node class and validates integer indices on `insertAt` and `removeAt`.
+- The central `src/index.js` provides a single entry point.
 - No external data structure library is used.
 
 ## 8. Conclusion

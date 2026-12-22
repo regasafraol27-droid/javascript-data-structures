@@ -9,14 +9,15 @@ stack.push(10);
 stack.push(20);
 stack.push(30);
 
-console.log("Stack:", stack.items);
+console.log("Stack:", stack.toArray());
 console.log("Top element:", stack.peek());
 console.log("Removed:", stack.pop());
 console.log("Stack size:", stack.size());
 console.log("Is empty:", stack.isEmpty());
 
 stack.clear();
-console.log("After clear:", stack.items);
+console.log("After clear:", stack.toArray());
+console.log("Is empty after clear:", stack.isEmpty());
 
 
 console.log("\n===== QUEUE DEMONSTRATION =====");
@@ -27,7 +28,7 @@ queue.enqueue(10);
 queue.enqueue(20);
 queue.enqueue(30);
 
-console.log("Queue:", queue.items);
+console.log("Queue:", queue.toArray());
 console.log("Front:", queue.front());
 console.log("Rear:", queue.rear());
 console.log("Removed:", queue.dequeue());
@@ -35,7 +36,8 @@ console.log("Queue size:", queue.size());
 console.log("Is empty:", queue.isEmpty());
 
 queue.clear();
-console.log("After clear:", queue.items);
+console.log("After clear:", queue.toArray());
+console.log("Is empty after clear:", queue.isEmpty());
 
 
 console.log("\n===== LINKED LIST DEMONSTRATION =====");
@@ -55,6 +57,7 @@ list.insertAt(2, 15);
 console.log("After insertAt:", list.toArray());
 
 console.log("Find 20:", list.find(20));
+console.log("Find 99 (missing):", list.find(99));
 console.log("Get index 2:", list.get(2));
 
 list.remove(15);

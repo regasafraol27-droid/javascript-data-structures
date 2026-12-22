@@ -16,13 +16,12 @@ in their applications.
 
 ## 2. Features
 
-- Stack implementation using LIFO.
-- Queue implementation using FIFO.
-- Singly Linked List implementation.
-- Separate Node class.
-- Reusable JavaScript classes.
-- ES Module support.
-- Easy import through a central entry point.
+- Stack implementation using LIFO with private `#items` state.
+- Queue implementation using FIFO with private `#items` state.
+- Singly Linked List implementation with a separate `Node` class.
+- Reusable, dependency-free JavaScript classes.
+- ES Module support (`"type": "module"`).
+- Central entry point (`src/index.js`) configured via `main` and `exports` in `package.json`.
 
 ## 3. Project Structure
 
@@ -47,41 +46,49 @@ javascript-data-structures/
 
 ## 4. Requirements
 
-- Node.js
+- Node.js (v18+ recommended for ES Modules)
 - npm
-- Visual Studio Code (recommended)
 
 ## 5. Installation
 
-Clone the project:
+### Use in Another Node.js Project
+
+Install directly from GitHub:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+npm install git+https://github.com/regasafraol27-droid/javascript-data-structures.git
 ```
 
-Enter the project directory:
+Or install/link from a local clone:
 
 ```bash
+npm install /path/to/javascript-data-structures
+```
+
+### Local Development
+
+Clone the repository and enter the project directory:
+
+```bash
+git clone https://github.com/regasafraol27-droid/javascript-data-structures.git
 cd javascript-data-structures
 ```
 
-Install dependencies if needed:
-
-```bash
-npm install
-```
+This package has no external runtime dependencies.
 
 ## 6. Import Instructions
 
-Import all three data structures:
+Import all three data structures from the package in an ES Module project (`"type": "module"` in `package.json`):
 
 ```javascript
 import {
     Stack,
     Queue,
     LinkedList
-} from "./src/index.js";
+} from "javascript-data-structures";
 ```
+
+Inside this repository itself, modules can also import directly from `./src/index.js`.
 
 ## 7. Stack Usage
 
@@ -106,12 +113,13 @@ stack.clear();
 
 | Method | Description |
 |---|---|
-| push(value) | Adds an element |
-| pop() | Removes the top element |
-| peek() | Returns the top element |
-| isEmpty() | Checks whether empty |
-| size() | Returns element count |
-| clear() | Removes all elements |
+| `push(value)` | Adds an element to the top of the stack |
+| `pop()` | Removes and returns the top element (`undefined` if empty) |
+| `peek()` | Returns the top element without removing it (`undefined` if empty) |
+| `isEmpty()` | Returns `true` if the stack is empty, otherwise `false` |
+| `size()` | Returns the number of elements in the stack |
+| `clear()` | Removes all elements from the stack |
+| `toArray()` | Returns a shallow array copy of elements (bottom to top) |
 
 ## 8. Queue Usage
 
@@ -137,13 +145,14 @@ queue.clear();
 
 | Method | Description |
 |---|---|
-| enqueue(value) | Adds an element |
-| dequeue() | Removes the first element |
-| front() | Returns the first element |
-| rear() | Returns the last element |
-| isEmpty() | Checks whether empty |
-| size() | Returns element count |
-| clear() | Removes all elements |
+| `enqueue(value)` | Adds an element to the rear of the queue |
+| `dequeue()` | Removes and returns the front element (`undefined` if empty) |
+| `front()` | Returns the front element without removing it (`undefined` if empty) |
+| `rear()` | Returns the rear element without removing it (`undefined` if empty) |
+| `isEmpty()` | Returns `true` if the queue is empty, otherwise `false` |
+| `size()` | Returns the number of elements in the queue |
+| `clear()` | Removes all elements from the queue |
+| `toArray()` | Returns a shallow array copy of elements (front to rear) |
 
 ## 9. Linked List Usage
 
@@ -175,17 +184,17 @@ list.clear();
 
 | Method | Description |
 |---|---|
-| append(value) | Adds at the end |
-| prepend(value) | Adds at the beginning |
-| insertAt(index, value) | Inserts at an index |
-| remove(value) | Removes first matching value |
-| removeAt(index) | Removes by index |
-| find(value) | Searches for a value |
-| get(index) | Gets a value by index |
-| size() | Returns node count |
-| isEmpty() | Checks whether empty |
-| clear() | Removes all nodes |
-| toArray() | Converts to an array |
+| `append(value)` | Adds a node at the end of the list |
+| `prepend(value)` | Adds a node at the beginning of the list |
+| `insertAt(index, value)` | Inserts a node at `index` (throws `Error("Invalid index")` if out of bounds) |
+| `remove(value)` | Removes the first matching value; returns `true` if removed, `false` otherwise |
+| `removeAt(index)` | Removes and returns the value at `index` (throws `Error("Invalid index")` if out of bounds) |
+| `find(value)` | Returns the first matching `Node`, or `null` if not found |
+| `get(index)` | Returns the value at `index`, or `undefined` if out of bounds |
+| `size()` | Returns the number of nodes in the list |
+| `isEmpty()` | Returns `true` if the list is empty, otherwise `false` |
+| `clear()` | Removes all nodes from the list |
+| `toArray()` | Returns all values in order as a JavaScript array |
 
 ## 10. Running the Example
 
@@ -205,5 +214,4 @@ See the LICENSE file for details.
 
 ## 12. Author
 
-Developed as a JavaScript Data Structures Library
-student assignment.
+Fraol Regasa — developed as a JavaScript Data Structures Library student assignment.

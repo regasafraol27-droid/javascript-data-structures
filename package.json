@@ -4,9 +4,23 @@
   "version": "1.0.0",
   "description": "A reusable JavaScript library for Stack, Queue, and LinkedList",
   "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
   "type": "module",
+  "files": [
+    "src/",
+    "examples/",
+    "docs/",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "start": "node examples/usage.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/regasafraol27-droid/javascript-data-structures.git"
   },
   "keywords": [
     "javascript",
@@ -15,6 +29,6 @@
     "linked-list",
     "data-structures"
   ],
-  "author": "",
+  "author": "Fraol Regasa",
   "license": "MIT"
 }
